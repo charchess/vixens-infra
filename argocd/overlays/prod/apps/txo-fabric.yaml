@@ -12,15 +12,10 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/charchess/vixens-infra.git
-    # #53: use the reviewed retirement revision; this preserves application
-    # identity while letting the existing automated prune finish tenant cleanup.
+    repoURL: https://github.com/charchess/vixens-fabric.git
+    # Canonical Fabric source; activation remains an explicitly authorized operation.
     targetRevision: prod-stable
     path: apps/60-services/txo-fabric/overlays/prod
   destination:
     server: https://kubernetes.default.svc
     namespace: txo-fabric-system
-  syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
