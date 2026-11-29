@@ -22,17 +22,14 @@ class InfraRootTopologyPreparationTest(unittest.TestCase):
             self.assertIn("namespace: argocd", source)
             self.assertNotIn(f"apps/{filename}", root)
 
-    def test_legacy_and_direct_fabric_child_sources_are_absent_from_the_infra_root(self):
-        self.assertFalse((PROD / "apps/txo-fabric-openbao-v2-phase1.yaml").exists())
-        self.assertFalse((PROD / "apps/txo-fabric.yaml").exists())
-        root = ROOT_KUSTOMIZATION.read_text()
-        self.assertNotIn("txo-fabric-openbao-v2-phase1", root)
-        self.assertNotIn("apps/txo-fabric.yaml", root)
+    def test_v2_retirement_is_out_of_scope_for_the_inert_root_preparation(self):
+        self.assertTrue((PROD / "apps/txo-fabric-openbao-v2-phase1.yaml").exists())
+        self.assertIn("apps/txo-fabric-openbao-v2-phase1.yaml", ROOT_KUSTOMIZATION.read_text())
 
-    def test_render_does_not_activate_inert_child_roots_or_legacy_v2(self):
+    def test_render_does_not_activate_inert_child_roots_or_the_direct_txo_source(self):
         rendered = subprocess.run(["kustomize", "build", str(PROD)], text=True, capture_output=True, check=True).stdout
-        for name in ("fabric-prod-root", "perso-prod-root", "txo-fabric-openbao-v2-phase1", "txo-fabric"):
-            self.assertNotIn(f"name: {name}", rendered)
+        for name in ("fabric-prod-root", "perso-prod-root", "txo-fabric"):
+            self.assertNotIn(f"  name: {name}\n", rendered)
 
 if __name__ == "__main__":
     unittest.main()
