@@ -20,5 +20,7 @@ resources:
 labels:
   - pairs:
       vixens.io/domain: infra
+      vixens.io/declared-by: infra
+      vixens.io/workload-source: vixens-infra
     includeSelectors: false
     includeTemplates: false
