@@ -6,6 +6,8 @@ resources:
   - ../../base
   - ../../base/credentials
   - authentik-database.yaml
+  - sure-postgresql-credentials.yaml
+  - sure-database.yaml
   - backup-s3-secret-patch.yaml
   - backup-objectstore.yaml
   - backup-scheduled.yaml
