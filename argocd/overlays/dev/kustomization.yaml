@@ -8,13 +8,13 @@ resources:
   - apps/external-dns-unifi-secrets.yaml
   - apps/keda.yaml
   - apps/keda-http-addon.yaml
-  - apps/kyverno.yaml
+  # Core owns Kyverno admission/contracts and VictoriaMetrics in dev.
+  # They must never be declared here: one Argo owner per workload.
   - apps/policy-reporter.yaml
   - apps/reloader.yaml
   - apps/renovate.yaml
   - apps/snmp-exporter.yaml
   - apps/trivy.yaml
-  - apps/victoria-metrics.yaml
   - apps/vpa.yaml
   - apps/whoami.yaml
 labels:
