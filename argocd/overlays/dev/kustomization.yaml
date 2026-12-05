@@ -5,7 +5,12 @@ namespace: argocd
 # Canonical dev catalog. Each subsequent Infra wave is explicitly added here
 # only after its Core contracts and external side-effect boundary are verified.
 resources:
+  # Wave 1: read/reporting consumer of Core-owned Kyverno/VictoriaMetrics.
   - apps/policy-reporter.yaml
+  # Wave 2: non-external safety/operational controllers and HTTPS smoke route.
+  - apps/trivy.yaml
+  - apps/reloader.yaml
+  - apps/whoami.yaml
 labels:
   - pairs:
       vixens.io/domain: infra
