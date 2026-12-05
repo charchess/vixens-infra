@@ -8,7 +8,7 @@ metadata:
     traefik.ingress.kubernetes.io/router.entrypoints: web, websecure
     traefik.ingress.kubernetes.io/router.middlewares: traefik-redirect-https@kubernetescrd, whoami-whoami-custom-header@kubernetescrd
 spec:
-  ingressClassName: traefik
+  ingressClassName: core-traefik
   rules:
     - host: whoami.dev.truxonline.com
       http:
