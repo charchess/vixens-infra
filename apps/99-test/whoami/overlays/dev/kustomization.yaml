@@ -5,5 +5,5 @@ resources:
 - ../../base
 - middleware.yaml
 - ingress.yaml
-components:
-- ../../../../_shared/components/dev-hibernate
+# Whoami is the active end-to-end HTTP/TLS smoke endpoint for dev; unlike
+# resource-heavy product workloads it must remain scheduled for this contract.
