@@ -19,10 +19,10 @@ spec:
           - $values/apps/00-infra/keda-http-addon/values/common.yaml
           - $values/apps/00-infra/keda-http-addon/values/dev.yaml
     - repoURL: https://github.com/charchess/vixens-infra.git
-      targetRevision: 319cf8182f6bf07ddd18c8ce02e7da7c4911a40a
+      targetRevision: main
       ref: values
     - repoURL: https://github.com/charchess/vixens-infra.git
-      targetRevision: 319cf8182f6bf07ddd18c8ce02e7da7c4911a40a
+      targetRevision: main
       path: apps/00-infra/keda-http-addon/overlays/dev
   destination:
     server: https://kubernetes.default.svc
