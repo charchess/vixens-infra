@@ -2,21 +2,10 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: argocd
+# Canonical dev catalog. Each subsequent Infra wave is explicitly added here
+# only after its Core contracts and external side-effect boundary are verified.
 resources:
-  - apps/descheduler.yaml
-  - apps/external-dns-unifi.yaml
-  - apps/external-dns-unifi-secrets.yaml
-  - apps/keda.yaml
-  - apps/keda-http-addon.yaml
-  # Core owns Kyverno admission/contracts and VictoriaMetrics in dev.
-  # They must never be declared here: one Argo owner per workload.
   - apps/policy-reporter.yaml
-  - apps/reloader.yaml
-  - apps/renovate.yaml
-  - apps/snmp-exporter.yaml
-  - apps/trivy.yaml
-  - apps/vpa.yaml
-  - apps/whoami.yaml
 labels:
   - pairs:
       vixens.io/domain: infra
