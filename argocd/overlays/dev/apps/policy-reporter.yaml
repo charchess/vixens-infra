@@ -86,7 +86,6 @@ spec:
     - repoURL: https://github.com/charchess/vixens-infra.git
       targetRevision: main
       path: apps/00-infra/policy-reporter/overlays/dev
-      kustomize: {}
   destination:
     server: https://kubernetes.default.svc
     namespace: policy-reporter
