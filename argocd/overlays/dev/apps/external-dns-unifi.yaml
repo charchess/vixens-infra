@@ -22,7 +22,7 @@ spec:
           - $values/apps/40-network/external-dns-unifi/values/common.yaml
           - $values/apps/40-network/external-dns-unifi/values/dev.yaml
     - repoURL: https://github.com/charchess/vixens-infra.git
-      targetRevision: 319cf8182f6bf07ddd18c8ce02e7da7c4911a40a
+      targetRevision: main
       ref: values
   syncPolicy:
     automated:

@@ -18,6 +18,10 @@ resources:
   - apps/keda-http-addon.yaml
   - apps/vpa.yaml
   - apps/descheduler.yaml
+  # Wave 5: explicitly approved external boundaries, scoped to dev DNS.
+  - apps/external-dns-unifi-secrets.yaml
+  - apps/external-dns-unifi.yaml
+  - apps/renovate.yaml
 labels:
   - pairs:
       vixens.io/domain: infra
