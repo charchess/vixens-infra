@@ -11,6 +11,8 @@ resources:
   - apps/trivy.yaml
   - apps/reloader.yaml
   - apps/whoami.yaml
+  # Wave 3: supplemental observability; Core remains owner of VictoriaMetrics.
+  - apps/snmp-exporter.yaml
 labels:
   - pairs:
       vixens.io/domain: infra
