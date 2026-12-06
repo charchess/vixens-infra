@@ -1,7 +1,7 @@
 ---
-# KEDA Operator
+# KEDA is the sole owner of its CRDs in the Infra dev wave.
 crds:
-  install: false
+  install: true
 
 operator:
   replicaCount: 1
