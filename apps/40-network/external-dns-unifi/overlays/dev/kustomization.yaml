@@ -8,5 +8,3 @@ patches:
       name: external-dns-unifi-sync
 resources:
   - ../../base
-components:
-  - ../../../../_shared/components/dev-hibernate

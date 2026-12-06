@@ -7,5 +7,3 @@ labels:
     environment: dev
 resources:
 - ../../base
-components:
-- ../../../../_shared/components/dev-hibernate

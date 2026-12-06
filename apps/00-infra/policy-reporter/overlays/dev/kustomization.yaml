@@ -9,5 +9,3 @@ namespace: policy-reporter
 resources:
   - ../../base
   - ingress.yaml
-components:
-  - ../../../../_shared/components/dev-hibernate
