@@ -13,6 +13,11 @@ resources:
   - apps/whoami.yaml
   # Wave 3: supplemental observability; Core remains owner of VictoriaMetrics.
   - apps/snmp-exporter.yaml
+  # Wave 4: approved capacity/scheduling controllers.
+  - apps/keda.yaml
+  - apps/keda-http-addon.yaml
+  - apps/vpa.yaml
+  - apps/descheduler.yaml
 labels:
   - pairs:
       vixens.io/domain: infra
