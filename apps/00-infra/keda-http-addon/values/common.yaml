@@ -12,6 +12,10 @@ operator:
   podLabels:
     vixens.io/priority-class: vixens-medium
     vixens.io/sizing.keda-add-ons-http-operator: G-nano
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
 
 interceptor:
   podAnnotations:
