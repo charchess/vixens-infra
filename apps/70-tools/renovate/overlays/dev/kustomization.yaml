@@ -6,6 +6,7 @@ kind: Kustomization
 namespace: tools
 patches:
 - path: patch-external-secret-env.yaml
+- path: patch-cronjob-observer.yaml
 resources:
 - ../../base
 components:

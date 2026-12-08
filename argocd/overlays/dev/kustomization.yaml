@@ -11,16 +11,13 @@ resources:
   - apps/trivy.yaml
   - apps/reloader.yaml
   - apps/whoami.yaml
-  # Wave 3: supplemental observability; Core remains owner of VictoriaMetrics.
-  - apps/snmp-exporter.yaml
+  # Wave 3: supplemental observability. SNMP exporter is deferred in dev until a dedicated lab target needs qualification.
   # Wave 4: approved capacity/scheduling controllers.
   - apps/keda.yaml
   - apps/keda-http-addon.yaml
   - apps/vpa.yaml
   - apps/descheduler.yaml
-  # Wave 5: explicitly approved external boundaries, scoped to dev DNS.
-  - apps/external-dns-unifi-secrets.yaml
-  - apps/external-dns-unifi.yaml
+  # Wave 5: external DNS against the real UniFi boundary is deliberately disabled in dev.
   - apps/renovate.yaml
 labels:
   - pairs:
