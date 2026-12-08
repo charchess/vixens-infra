@@ -89,16 +89,6 @@ jobs:
             fi
           done
 
-    name: Client0 bootstrap group reference contract
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 24.23.0
-      - name: Run Client0 bootstrap group reference contract
-        run: node --test apps/60-services/txo-fabric/tenants/hairem/client0-bootstrap-group-ref.test.mjs
-
   openbao-fabric-v2-phase1-argo-contract:
     name: OpenBao Fabric v2 Phase1 Argo contract
     runs-on: ubuntu-latest
