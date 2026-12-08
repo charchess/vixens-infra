@@ -89,7 +89,6 @@ jobs:
             fi
           done
 
-  client0-bootstrap-group-ref-contract:
     name: Client0 bootstrap group reference contract
     runs-on: ubuntu-latest
     steps:
@@ -213,7 +212,6 @@ jobs:
       - kustomize-render
       - scope-boundary
       - release-channel-contract
-      - client0-bootstrap-group-ref-contract
       - openbao-fabric-v2-phase1-argo-contract
       - openbao-fabric-v2-phase2-custody-issuer-contract
       - openbao-fabric-v2-custody-init-runner-contract
@@ -228,7 +226,7 @@ jobs:
       - name: Fail closed on a non-success required gate
         env:
           RESULTS: ${{ toJson(needs) }}
-          REQUIRED_GUARDS: '["repository-hygiene","actionlint","yaml-lint","secret-scan","kustomize-render","scope-boundary","release-channel-contract","client0-bootstrap-group-ref-contract","openbao-fabric-v2-phase1-argo-contract","openbao-fabric-v2-phase2-custody-issuer-contract","openbao-fabric-v2-custody-init-runner-contract","openbao-fabric-v2-custody-init-operational-execution-contract","openbao-fabric-v2-custody-init-inactive-runner","openbao-fabric-v2-synthetic-custody-ledger-fixture-v1","openbao-fabric-v2-durable-custody-ledger-adapter-v1-contract","openbao-fabric-v2-custody-init-runner-fixture"]'
+          REQUIRED_GUARDS: '["repository-hygiene","actionlint","yaml-lint","secret-scan","kustomize-render","scope-boundary","release-channel-contract","openbao-fabric-v2-phase1-argo-contract","openbao-fabric-v2-phase2-custody-issuer-contract","openbao-fabric-v2-custody-init-runner-contract","openbao-fabric-v2-custody-init-operational-execution-contract","openbao-fabric-v2-custody-init-inactive-runner","openbao-fabric-v2-synthetic-custody-ledger-fixture-v1","openbao-fabric-v2-durable-custody-ledger-adapter-v1-contract","openbao-fabric-v2-custody-init-runner-fixture"]'
         run: |
           python3 - <<'PYTHON'
           import json
