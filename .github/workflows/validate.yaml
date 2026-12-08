@@ -18,7 +18,7 @@ jobs:
     name: Repository hygiene
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 2
       - name: Verify governance and contract boundary
@@ -34,14 +34,14 @@ jobs:
     name: GitHub Actions lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: rhysd/actionlint@v1.7.12
 
   yaml-lint:
     name: YAML syntax and style
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install pinned YAML linter
         run: python3 -m pip install --disable-pip-version-check yamllint==1.37.1
       - name: Lint all repository YAML
@@ -56,7 +56,7 @@ jobs:
     name: Secret scanning
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: gitleaks/gitleaks-action@v2
@@ -67,7 +67,7 @@ jobs:
     name: Kustomize render
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: imranismail/setup-kustomize@v2
         with:
           kustomize-version: '5.5.0'
@@ -93,7 +93,7 @@ jobs:
     name: OpenBao Fabric v2 Phase1 Argo contract
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run OpenBao Fabric v2 Phase1 Argo contract
         run: python3 -m unittest tests/test_txo_fabric_openbao_v2_phase1_argo.py
 
@@ -101,7 +101,7 @@ jobs:
     name: OpenBao Fabric v2 Phase2 custody issuer contract
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run OpenBao Fabric v2 Phase2 custody issuer contract
         run: python3 -m unittest tests/test_openbao_fabric_v2_phase2_custody_issuer_contract.py
 
@@ -109,7 +109,7 @@ jobs:
     name: OpenBao Fabric v2 custody-init runner contract
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run OpenBao Fabric v2 custody-init runner contract
         run: python3 -m unittest tests/test_openbao_fabric_v2_custody_init_runner_contract.py
 
@@ -117,7 +117,7 @@ jobs:
     name: OpenBao Fabric v2 custody-init operational execution contract
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run OpenBao Fabric v2 custody-init operational execution contract
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests/test_openbao_fabric_v2_custody_init_operational_execution_contract.py
 
@@ -125,7 +125,7 @@ jobs:
     name: OpenBao Fabric v2 custody-init inactive runner
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run OpenBao Fabric v2 custody-init inactive runner
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests/test_openbao_fabric_v2_custody_init_inactive.py
 
@@ -133,7 +133,7 @@ jobs:
     name: OpenBao Fabric v2 synthetic custody ledger fixture v1
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run OpenBao Fabric v2 synthetic custody ledger fixture v1
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests/test_synthetic_custody_ledger_fixture_v1.py
 
@@ -141,7 +141,7 @@ jobs:
     name: OpenBao Fabric v2 durable custody ledger adapter v1 contract
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run OpenBao Fabric v2 durable custody ledger adapter v1 contract
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests/test_durable_custody_ledger_adapter_v1_contract.py
 
@@ -149,7 +149,7 @@ jobs:
     name: OpenBao Fabric v2 custody-init runner fixture
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run OpenBao Fabric v2 custody-init runner fixture
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests/test_openbao_fabric_v2_custody_init_runner.py
       - name: Run TLS fixture helper
@@ -159,7 +159,7 @@ jobs:
     name: Release channel contract
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Assert repository-local release safety contract
         run: bash scripts/test-release-channel.sh
 
@@ -167,7 +167,7 @@ jobs:
     name: Scope boundary
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Assert no active ArgoCD handoff or secret material
         run: |
           python3 - <<'PYTHON'
