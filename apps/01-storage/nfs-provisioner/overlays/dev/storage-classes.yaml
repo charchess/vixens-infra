@@ -1,0 +1,28 @@
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata: {name: storage-rwo-delete}
+provisioner: vixens.io/dev-nfs
+reclaimPolicy: Delete
+volumeBindingMode: Immediate
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata: {name: storage-rwo-retain}
+provisioner: vixens.io/dev-nfs
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata: {name: storage-rwx-delete}
+provisioner: vixens.io/dev-nfs
+reclaimPolicy: Delete
+volumeBindingMode: Immediate
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata: {name: storage-rwx-retain}
+provisioner: vixens.io/dev-nfs
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
