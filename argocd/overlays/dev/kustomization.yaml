@@ -5,6 +5,8 @@ namespace: argocd
 # Canonical dev catalog. Each subsequent Infra wave is explicitly added here
 # only after its Core contracts and external side-effect boundary are verified.
 resources:
+  # Wave 0: dev storage capability, using the NFS appliance on VLAN 111.
+  - apps/nfs-storage.yaml
   # Wave 1: read/reporting consumer of Core-owned Kyverno/VictoriaMetrics.
   - apps/policy-reporter.yaml
   # Wave 2: non-external safety/operational controllers and HTTPS smoke route.
