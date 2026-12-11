@@ -1,0 +1,5 @@
+---
+# Production KEDA CRDs remain owned by the existing cluster contract during
+# source preparation. The later Argo ownership switch must preserve this shape.
+crds:
+  install: false
