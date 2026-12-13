@@ -13,6 +13,32 @@ provisioner: vixens.io/dev-nfs
 reclaimPolicy: Retain
 volumeBindingMode: Immediate
 ---
+# Compatibility names for production's iSCSI/XFS capability. The dev
+# provisioner is NFS directory-backed, so it cannot format an XFS filesystem;
+# the annotations preserve the requested capability while making that
+# implementation difference explicit.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: storage-rwo-xfs-delete
+  annotations:
+    vixens.io/filesystem-intent: xfs
+    vixens.io/dev-storage-implementation: nfs-directory
+provisioner: vixens.io/dev-nfs
+reclaimPolicy: Delete
+volumeBindingMode: Immediate
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: storage-rwo-xfs-retain
+  annotations:
+    vixens.io/filesystem-intent: xfs
+    vixens.io/dev-storage-implementation: nfs-directory
+provisioner: vixens.io/dev-nfs
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+---
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata: {name: storage-rwx-delete}
