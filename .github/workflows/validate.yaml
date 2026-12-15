@@ -155,6 +155,23 @@ jobs:
       - name: Run TLS fixture helper
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests/test_tls_fixture_helper.py
 
+  openbao-enrollment-controller-core:
+    name: OpenBao enrollment controller core
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.13'
+      - name: Validate controller core
+        working-directory: controllers/openbao-enrollment
+        run: |
+          PYTHONPATH=src python -m unittest discover -v -s tests
+          PYTHONPATH=src python -m compileall -q src
+      - name: Build immutable-base controller image
+        working-directory: controllers/openbao-enrollment
+        run: docker build --pull --no-cache -t openbao-enrollment-controller:ci .
+
   release-channel-contract:
     name: Release channel contract
     runs-on: ubuntu-latest
@@ -210,13 +227,14 @@ jobs:
       - openbao-fabric-v2-synthetic-custody-ledger-fixture-v1
       - openbao-fabric-v2-durable-custody-ledger-adapter-v1-contract
       - openbao-fabric-v2-custody-init-runner-fixture
+      - openbao-enrollment-controller-core
 
     runs-on: ubuntu-latest
     steps:
       - name: Fail closed on a non-success required gate
         env:
           RESULTS: ${{ toJson(needs) }}
-          REQUIRED_GUARDS: '["repository-hygiene","actionlint","yaml-lint","secret-scan","kustomize-render","scope-boundary","release-channel-contract","openbao-fabric-v2-phase1-argo-contract","openbao-fabric-v2-phase2-custody-issuer-contract","openbao-fabric-v2-custody-init-runner-contract","openbao-fabric-v2-custody-init-operational-execution-contract","openbao-fabric-v2-custody-init-inactive-runner","openbao-fabric-v2-synthetic-custody-ledger-fixture-v1","openbao-fabric-v2-durable-custody-ledger-adapter-v1-contract","openbao-fabric-v2-custody-init-runner-fixture"]'
+          REQUIRED_GUARDS: '["repository-hygiene","actionlint","yaml-lint","secret-scan","kustomize-render","scope-boundary","release-channel-contract","openbao-fabric-v2-phase1-argo-contract","openbao-fabric-v2-phase2-custody-issuer-contract","openbao-fabric-v2-custody-init-runner-contract","openbao-fabric-v2-custody-init-operational-execution-contract","openbao-fabric-v2-custody-init-inactive-runner","openbao-fabric-v2-synthetic-custody-ledger-fixture-v1","openbao-fabric-v2-durable-custody-ledger-adapter-v1-contract","openbao-fabric-v2-custody-init-runner-fixture","openbao-enrollment-controller-core"]'
         run: |
           python3 - <<'PYTHON'
           import json
