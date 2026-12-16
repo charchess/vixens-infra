@@ -1,0 +1,22 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: postgresql-shared
+  namespace: databases
+spec:
+  # Dev is contract-compatible with production but explicitly capacity-scaled.
+  # Retain protects the canary tenant data across ordinary GitOps changes.
+  storage:
+    size: 20Gi
+    storageClass: storage-rwo-retain
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  inheritedMetadata:
+    labels:
+      vixens.io/database-tier: development
