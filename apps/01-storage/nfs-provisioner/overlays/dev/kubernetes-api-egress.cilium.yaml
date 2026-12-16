@@ -1,0 +1,17 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: nfs-provisioner-kubernetes-api-egress
+  namespace: nfs-provisioner
+  labels:
+    app.kubernetes.io/part-of: vixens-infra
+    app.kubernetes.io/component: storage
+spec:
+  endpointSelector:
+    matchLabels:
+      app: nfs-subdir-external-provisioner
+      release: nfs-provisioner
+  egress:
+    - toEntities:
+        - kube-apiserver
