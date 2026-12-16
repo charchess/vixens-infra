@@ -13,8 +13,10 @@ resources:
   - apps/trivy.yaml
   - apps/reloader.yaml
   - apps/whoami.yaml
-  # Wave 3: supplemental observability. SNMP exporter is deferred in dev until a dedicated lab target needs qualification.
-  # Wave 4: approved capacity/scheduling controllers.
+  # Wave 3: stateful shared capacity required by the Fabric dev tenant plane.
+  - apps/postgresql-shared.yaml
+  # Wave 4: supplemental observability. SNMP exporter is deferred in dev until a dedicated lab target needs qualification.
+  # Wave 5: approved capacity/scheduling controllers.
   - apps/keda.yaml
   - apps/keda-http-addon.yaml
   - apps/vpa.yaml

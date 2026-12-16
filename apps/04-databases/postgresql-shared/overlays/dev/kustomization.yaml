@@ -8,5 +8,5 @@ labels:
 namespace: databases
 resources:
 - ../../base
-components:
-- ../../../../_shared/components/dev-hibernate
+patches:
+- path: dev-capacity.patch.yaml
