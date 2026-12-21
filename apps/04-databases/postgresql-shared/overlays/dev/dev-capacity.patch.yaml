@@ -5,11 +5,12 @@ metadata:
   name: postgresql-shared
   namespace: databases
 spec:
-  # Dev is contract-compatible with production but explicitly capacity-scaled.
+  # Dev retains the production-sized database contract while adapting ZVOL
+  # reservation accounting to the constrained development TrueNAS pool.
   # Retain protects the canary tenant data across ordinary GitOps changes.
   storage:
     size: 20Gi
-    storageClass: storage-rwo-retain
+    storageClass: storage-rwo-sparse-retain
   resources:
     requests:
       cpu: 250m
