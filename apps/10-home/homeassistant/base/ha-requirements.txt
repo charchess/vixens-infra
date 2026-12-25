@@ -3,7 +3,7 @@
 #
 # Roomba+ requires both the classic local-MQTT library and the Prime/cloud library.
 hass-web-proxy-lib==0.0.8
-roombapy==2.0.2
+roombapy==2.0.3
 roombapy-prime[map]==0.9.6
 
 # BPS / scientific stack
