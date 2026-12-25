@@ -15,5 +15,6 @@ spec:
     accessControlAllowOriginList:
       - "https://netbird.truxonline.com"
       - "https://netbird.dev.truxonline.com"
+      - "https://portal.truxonline.com"
     accessControlMaxAge: 100
     accessControlAllowCredentials: true
